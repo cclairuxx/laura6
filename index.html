@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FBI — DOSSIER ITA-26</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Oswald:wght@400;600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0c0f;
+  --panel: #0f1318;
+  --panel2: #141920;
+  --border: #1e2832;
+  --green: #00ff88;
+  --red: #ff2d2d;
+  --red-dim: #8b0000;
+  --amber: #ffb800;
+  --blue: #00aaff;
+  --text: #c8d8e8;
+  --text-dim: #5a7080;
+  --text-bright: #e8f4ff;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Share Tech Mono',monospace;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+body::before {
+  content:'';
+  position:fixed;top:0;left:0;right:0;bottom:0;
+  background:repeating-linear-gradient(0deg,rgba(0,255,136,0.025) 0px,rgba(0,255,136,0.025) 1px,transparent 1px,transparent 3px);
+  pointer-events:none;
+  z-index:1000;
+}
+.topbar {
+  background:var(--panel);
+  border-bottom:1px solid var(--border);
+  padding:10px 20px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:100;
+}
+.topbar-logo { font-family:'Oswald',sans-serif;font-weight:700;font-size:1rem;letter-spacing:4px;color:var(--green);text-shadow:0 0 12px var(--green); }
+.topbar-status { font-size:0.65rem;letter-spacing:2px;color:var(--text-dim); }
+.dot-live { display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green);margin-right:6px;animation:blink 1.2s infinite; }
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
+.container { max-width:700px;margin:0 auto;padding:28px 16px 80px; }
+.section{display:none}
+.section.active{display:block;animation:fadeIn 0.5s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.panel {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-top:2px solid var(--green);
+  padding:26px;
+  margin-bottom:18px;
+  position:relative;overflow:hidden;
+}
+.panel::after{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(135deg,rgba(0,255,136,0.015) 0%,transparent 60%);pointer-events:none;}
+.panel-red{border-top-color:var(--red)}
+.panel-amber{border-top-color:var(--amber)}
+.panel-blue{border-top-color:var(--blue)}
+.classif{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.classif-badge{font-family:'Oswald',sans-serif;font-size:0.68rem;letter-spacing:3px;padding:4px 12px;border:1px solid var(--red);color:var(--red);text-transform:uppercase}
+.classif-badge.green{border-color:var(--green);color:var(--green)}
+.classif-badge.amber{border-color:var(--amber);color:var(--amber)}
+.classif-badge.blue{border-color:var(--blue);color:var(--blue)}
+.case-id{font-size:0.6rem;letter-spacing:2px;color:var(--text-dim)}
+.section-title{font-family:'Oswald',sans-serif;font-weight:600;font-size:1.15rem;letter-spacing:3px;color:var(--text-bright);text-transform:uppercase;margin-bottom:3px}
+.section-sub{font-size:0.68rem;letter-spacing:2px;color:var(--text-dim);margin-bottom:18px}
+.bt{font-size:0.84rem;line-height:1.9;color:var(--text);margin-bottom:14px}
+.bt strong{color:var(--green)}
+.bt em{color:var(--amber);font-style:normal}
+.prog-wrap{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.prog-bar{flex:1;height:2px;background:var(--border)}
+.prog-fill{height:100%;background:var(--green);box-shadow:0 0 6px var(--green);transition:width 0.8s ease}
+.prog-label{font-size:0.62rem;letter-spacing:2px;color:var(--green);white-space:nowrap}
+/* cover */
+.cover{text-align:center;padding:32px 0}
+.fbi-seal{width:88px;height:88px;border:2px solid var(--green);border-radius:50%;margin:0 auto 22px;display:flex;align-items:center;justify-content:center;font-size:2.6rem;box-shadow:0 0 30px rgba(0,255,136,0.2),inset 0 0 20px rgba(0,255,136,0.05);animation:pulse 3s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 30px rgba(0,255,136,0.2)}50%{box-shadow:0 0 50px rgba(0,255,136,0.4)}}
+.cover-agency{font-family:'Oswald',sans-serif;font-size:0.68rem;letter-spacing:8px;color:var(--text-dim);margin-bottom:8px}
+.cover-title{font-family:'Oswald',sans-serif;font-weight:700;font-size:1.9rem;letter-spacing:4px;color:var(--text-bright);text-transform:uppercase;margin-bottom:6px}
+.cover-sub{font-size:0.72rem;letter-spacing:3px;color:var(--text-dim);margin-bottom:30px}
+.op-box{display:inline-block;border:1px solid var(--green);color:var(--green);font-family:'Oswald',sans-serif;font-size:1.6rem;letter-spacing:10px;padding:12px 32px;margin-bottom:6px;text-shadow:0 0 15px var(--green);box-shadow:0 0 20px rgba(0,255,136,0.1),inset 0 0 10px rgba(0,255,136,0.05)}
+.op-sub{font-size:0.58rem;letter-spacing:4px;color:var(--text-dim);margin-bottom:32px}
+.meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:26px;text-align:left}
+.meta-cell{background:var(--panel2);padding:12px 16px}
+.meta-key{font-size:0.58rem;letter-spacing:2px;color:var(--text-dim);margin-bottom:4px;text-transform:uppercase}
+.meta-val{font-size:0.84rem;color:var(--text-bright)}
+.alert-box{background:rgba(255,45,45,0.05);border:1px solid rgba(255,45,45,0.22);border-left:3px solid var(--red);padding:16px 18px;margin-bottom:18px;font-size:0.8rem;line-height:1.85}
+.alert-box .al-title{font-family:'Oswald',sans-serif;letter-spacing:3px;color:var(--red);font-size:0.68rem;margin-bottom:8px}
+.warn-list{list-style:none;padding:0;margin:10px 0}
+.warn-list li{font-size:0.8rem;padding:6px 0 6px 18px;position:relative;color:var(--text-dim);border-bottom:1px solid var(--border)}
+.warn-list li::before{content:'▸';position:absolute;left:0;color:var(--red)}
+.sigs{display:flex;justify-content:space-around;flex-wrap:wrap;gap:16px;margin-top:26px;padding-top:16px;border-top:1px solid var(--border)}
+.sig{text-align:center;font-size:0.68rem;color:var(--text-dim)}
+.sig-name{font-size:0.88rem;color:var(--text-bright);margin-bottom:3px;font-style:italic;font-family:'Courier Prime',monospace}
+/* tables */
+.cipher-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:0.84rem}
+.cipher-table th{background:var(--panel2);color:var(--green);padding:8px 12px;text-align:center;font-family:'Oswald',sans-serif;letter-spacing:2px;font-size:0.68rem;border:1px solid var(--border)}
+.cipher-table td{padding:9px 12px;text-align:center;border:1px solid var(--border)}
+.cipher-table tr:hover td{background:rgba(0,255,136,0.03)}
+/* sequence */
+.seq-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0}
+.seq-cell{background:var(--panel2);border:1px solid var(--green);color:var(--green);padding:10px 12px;font-size:1.4rem;min-width:50px;text-align:center;box-shadow:0 0 8px rgba(0,255,136,0.15)}
+/* emoji scatter */
+.emoji-scatter{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:18px 0;font-size:2rem}
+/* checkboxes */
+.check-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:8px;margin:14px 0}
+.check-item{background:var(--panel2);border:1px solid var(--border);padding:10px 14px;cursor:pointer;font-size:0.84rem;color:var(--text);transition:all 0.15s;user-select:none}
+.check-item:hover{border-color:var(--green);color:var(--green)}
+.check-item.selected{border-color:var(--green);background:rgba(0,255,136,0.07);color:var(--green);box-shadow:0 0 8px rgba(0,255,136,0.1)}
+/* inputs */
+.input-group{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+input[type="text"]{flex:1;min-width:140px;padding:10px 14px;background:var(--panel2);border:1px solid var(--border);color:var(--text-bright);font-family:'Share Tech Mono',monospace;font-size:0.9rem;letter-spacing:2px;text-transform:uppercase;outline:none;transition:border-color 0.2s}
+input[type="text"]:focus{border-color:var(--green);box-shadow:0 0 8px rgba(0,255,136,0.12)}
+input[type="text"]::placeholder{color:var(--text-dim);letter-spacing:1px}
+.btn{padding:10px 20px;background:transparent;border:1px solid var(--green);color:var(--green);font-family:'Oswald',sans-serif;font-size:0.78rem;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:all 0.2s;text-shadow:0 0 8px rgba(0,255,136,0.4)}
+.btn:hover{background:rgba(0,255,136,0.07);box-shadow:0 0 12px rgba(0,255,136,0.18)}
+.btn:active{transform:scale(0.97)}
+.btn-red{border-color:var(--red);color:var(--red);text-shadow:none}
+.btn-red:hover{background:rgba(255,45,45,0.07);box-shadow:0 0 12px rgba(255,45,45,0.18)}
+.btn-amber{border-color:var(--amber);color:var(--amber);text-shadow:none}
+.btn-amber:hover{background:rgba(255,184,0,0.07)}
+/* success/error */
+.success-box{display:none;background:rgba(0,255,136,0.04);border:1px solid var(--green);border-left:3px solid var(--green);padding:16px 18px;margin-top:16px;animation:fadeIn 0.4s ease}
+.success-box.show{display:block}
+.success-box h3{font-family:'Oswald',sans-serif;color:var(--green);letter-spacing:3px;font-size:0.82rem;margin-bottom:8px;text-shadow:0 0 10px var(--green)}
+.success-box p{font-size:0.8rem;line-height:1.85}
+.success-btn{margin-top:14px;display:inline-block;padding:10px 22px;background:var(--green);color:var(--bg);font-family:'Oswald',sans-serif;font-size:0.72rem;letter-spacing:3px;cursor:pointer;border:none;text-transform:uppercase;font-weight:700;transition:opacity 0.2s}
+.success-btn:hover{opacity:0.85}
+.error-msg{display:none;color:var(--red);font-size:0.72rem;margin-top:10px;letter-spacing:2px}
+.error-msg.show{display:block}
+/* EMAIL */
+.email-panel{background:var(--panel2);border:1px solid var(--border);border-top:2px solid var(--amber);padding:22px;margin:18px 0}
+.email-header{font-family:'Oswald',sans-serif;font-size:0.68rem;letter-spacing:3px;color:var(--amber);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.email-field{border-bottom:1px solid var(--border);padding:8px 0;margin-bottom:6px;font-size:0.78rem;display:flex;gap:12px}
+.email-field .ef-key{color:var(--text-dim);min-width:55px;font-size:0.7rem;letter-spacing:1px}
+.email-field .ef-val{color:var(--text-bright)}
+.email-body-preview{margin-top:14px;padding:14px;background:var(--panel);border:1px solid var(--border);font-size:0.78rem;line-height:1.85;color:var(--text-dim);font-style:italic}
+.email-note{font-size:0.7rem;color:var(--text-dim);margin-top:12px;letter-spacing:1px;line-height:1.75}
+/* WAITING */
+.waiting-overlay{display:none;text-align:center;padding:30px 20px}
+.waiting-overlay.show{display:block;animation:fadeIn 0.4s ease}
+.radar{width:78px;height:78px;border:2px solid var(--green);border-radius:50%;margin:0 auto 18px;position:relative;box-shadow:0 0 20px rgba(0,255,136,0.18)}
+.radar::before{content:'';position:absolute;top:50%;left:50%;width:50%;height:50%;background:conic-gradient(from 0deg,transparent 0deg,rgba(0,255,136,0.4) 60deg,transparent 60deg);transform-origin:left top;animation:spin 1.5s linear infinite;border-radius:0 0 0 100%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.radar-dot{position:absolute;top:50%;left:50%;width:5px;height:5px;background:var(--green);border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 8px var(--green)}
+.waiting-text{font-size:0.72rem;letter-spacing:3px;color:var(--green);text-shadow:0 0 8px var(--green);animation:textFlicker 1.5s infinite}
+@keyframes textFlicker{0%,100%{opacity:1}50%{opacity:0.5}}
+.waiting-sub{font-size:0.62rem;letter-spacing:2px;color:var(--text-dim);margin-top:6px}
+/* CONFIRMED */
+.confirmed-box{display:none;text-align:center;padding:22px;background:rgba(0,255,136,0.04);border:1px solid var(--green)}
+.confirmed-box.show{display:block;animation:fadeIn 0.5s ease}
+.confirmed-icon{font-size:2.2rem;margin-bottom:12px}
+.confirmed-title{font-family:'Oswald',sans-serif;font-size:0.88rem;letter-spacing:4px;color:var(--green);text-shadow:0 0 12px var(--green);margin-bottom:8px}
+.confirmed-msg{font-size:0.8rem;line-height:1.85;color:var(--text);margin-bottom:16px}
+/* QR */
+.qr-block{text-align:center;margin:22px 0}
+.qr-block img{border:3px solid var(--border);display:inline-block}
+.qr-label{font-size:0.62rem;letter-spacing:3px;color:var(--text-dim);margin-top:10px;text-transform:uppercase}
+/* scratch */
+.scratch-section{margin:22px 0}
+.scratch-hint{background:rgba(255,184,0,0.04);border:1px solid rgba(255,184,0,0.2);border-left:3px solid var(--amber);padding:14px 18px;margin-bottom:14px;font-size:0.8rem;line-height:1.85;color:var(--text-dim)}
+.scratch-hint strong{color:var(--amber)}
+.song-clue{background:var(--panel2);border:1px solid var(--border);border-left:3px solid var(--green);padding:16px 18px;margin:12px 0 16px;display:flex;align-items:center;gap:14px}
+.song-icon{font-size:1.7rem;flex-shrink:0}
+.song-title{color:var(--text-bright);font-size:0.84rem;margin-bottom:4px}
+.song-artist{color:var(--green);font-size:0.7rem;letter-spacing:2px}
+.song-hint-text{font-size:0.7rem;color:var(--text-dim);margin-top:5px;font-style:italic}
+.scratch-wrapper{position:relative;width:100%;max-width:400px;margin:0 auto;border:1px solid var(--border);overflow:hidden;cursor:crosshair;touch-action:none;box-shadow:0 0 20px rgba(0,255,136,0.08)}
+.scratch-content{background:linear-gradient(135deg,#0a1f10,#0d2a18,#0a1f10);padding:32px 20px;text-align:center;position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--green);font-family:'Oswald',sans-serif}
+.scratch-content .rw-icon{font-size:2.4rem;margin-bottom:10px}
+.scratch-content .rw-title{font-size:1rem;letter-spacing:4px;margin-bottom:6px;text-shadow:0 0 12px var(--green)}
+.scratch-content .rw-sub{font-size:0.7rem;letter-spacing:1px;color:rgba(0,255,136,0.55);line-height:1.65}
+canvas{position:relative;display:block;width:100%}
+.scratch-label{text-align:center;font-size:0.62rem;letter-spacing:3px;color:var(--text-dim);text-transform:uppercase;margin-top:8px}
+.scratch-revealed{display:none;background:rgba(0,255,136,0.04);border:1px solid var(--green);padding:22px;text-align:center;margin-top:12px}
+.scratch-revealed.show{display:block;animation:fadeIn 0.6s ease}
+.scratch-revealed .rw-icon{font-size:2rem;display:block;margin-bottom:8px}
+.scratch-revealed .rw-title{font-family:'Oswald',sans-serif;font-size:0.98rem;letter-spacing:3px;color:var(--green);margin-bottom:8px;text-shadow:0 0 10px var(--green)}
+.scratch-revealed p{font-size:0.8rem;line-height:1.85}
+/* gift */
+.gift-card{background:var(--panel2);border:1px solid var(--border);border-top:2px solid var(--amber);padding:22px;margin:14px 0;position:relative}
+.gift-icon{font-size:1.7rem;display:block;margin-bottom:10px}
+.gift-title{font-family:'Oswald',sans-serif;font-size:0.98rem;letter-spacing:3px;color:var(--amber);margin-bottom:8px}
+.gift-desc{font-size:0.8rem;line-height:1.85}
+/* finale */
+.final-hero{text-align:center;padding:28px 0 22px}
+.final-hero h1{font-family:'Oswald',sans-serif;font-weight:700;font-size:1.9rem;letter-spacing:4px;color:var(--text-bright);margin-bottom:6px}
+.final-hero h1 em{color:var(--green);font-style:normal;text-shadow:0 0 15px var(--green)}
+.heart-row{font-size:1.4rem;letter-spacing:8px;margin:16px 0}
+.birthday-stamp{display:inline-block;border:1px solid var(--green);color:var(--green);font-family:'Oswald',sans-serif;font-size:1.2rem;padding:12px 30px;letter-spacing:4px;text-transform:uppercase;text-shadow:0 0 15px var(--green);box-shadow:0 0 20px rgba(0,255,136,0.08);margin:18px 0}
+.finale-note{font-size:0.82rem;line-height:2;color:var(--text-dim);text-align:center;font-style:italic;margin:22px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:18px 0}
+hr.sep{border:none;border-top:1px solid var(--border);margin:22px 0}
+@media(max-width:480px){
+  .panel{padding:18px}
+  .cover-title{font-size:1.4rem}
+  .check-grid{grid-template-columns:1fr 1fr}
+  .input-group{flex-direction:column}
+  input[type="text"],.btn{width:100%}
+  .meta-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-logo">⬛ FBI · ITA-26</div>
+  <div class="topbar-status"><span class="dot-live"></span>CONNESSIONE SICURA ATTIVA</div>
+</div>
+
+<div class="container">
+
+<!-- ══ COVER ══ -->
+<section class="section active" id="s0">
+  <div class="panel" style="margin-top:8px">
+    <div class="cover">
+      <div class="fbi-seal">🏛️</div>
+      <div class="cover-agency">Federal Bureau of Investigation</div>
+      <div class="cover-title">Dossier Classificato</div>
+      <div class="cover-sub">UNITÀ OPERAZIONI SPECIALI — DIVISIONE ITALIA</div>
+      <div class="op-box">ITA-26</div>
+      <div class="op-sub">Protocollo Riservato · Accesso Livello 5</div>
+      <div class="meta-grid">
+        <div class="meta-cell"><div class="meta-key">Destinatario</div><div class="meta-val">Agente LAURA</div></div>
+        <div class="meta-cell"><div class="meta-key">Classificazione</div><div class="meta-val">TOP SECRET</div></div>
+        <div class="meta-cell"><div class="meta-key">Data Attivazione</div><div class="meta-val">03 / 05 / 2026</div></div>
+        <div class="meta-cell"><div class="meta-key">Scadenza Op.</div><div class="meta-val">18:00 del 03/05/2026</div></div>
+      </div>
+      <div class="alert-box">
+        <div class="al-title">⚠ BRIEFING OPERATIVO</div>
+        Agente Laura, il presente dossier attiva il Protocollo ITA-26. Il tuo incarico consiste nel seguire una serie di tracce e codici. Ogni livello sbloccherà il successivo. Alla fine dell'operazione scoprirai i tuoi regali. Il materiale è strettamente riservato. Il tempo scorre.
+      </div>
+      <ul class="warn-list">
+        <li>Mantieni la massima riservatezza sul contenuto dei dossier.</li>
+        <li>Non condividere i codici con soggetti non autorizzati.</li>
+        <li>Ogni errore viene registrato nei log di sistema.</li>
+      </ul>
+      <div class="sigs">
+        <div class="sig"><div class="sig-name">Alexia White</div>Direttrice Operativa</div>
+        <div class="sig"><div class="sig-name">Katerine Blue</div>Analista Senior</div>
+        <div class="sig"><div class="sig-name">Natasha Black</div>Coordinatrice di Campo</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:24px">
+      <button class="btn" onclick="go('s1')">⊳ ACCEDI AL SISTEMA</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CASO 1 ══ -->
+<section class="section" id="s1">
+  <div class="prog-wrap"><div class="prog-bar"><div class="prog-fill" style="width:20%"></div></div><div class="prog-label">LIVELLO 1 / 5</div></div>
+  <div class="panel">
+    <div class="classif"><span class="classif-badge">📁 FILE #1 — CLASSIFICATO</span><span class="case-id">CASO-001 · ITA-26</span></div>
+    <div class="section-title">Il Luogo del Primo Indizio</div>
+    <div class="section-sub">Trasmissione intercettata — Priorità ALFA</div>
+    <p class="bt">Un informatore ha lasciato questo messaggio prima di sparire. Ogni lettera è stata sostituita con il suo valore numerico nell'alfabeto <strong>(A=1, B=2 … Z=26)</strong>. Decifra il tipo di locale.</p>
+    <table class="cipher-table">
+      <thead><tr><th>POS. 1</th><th>POS. 2</th><th>POS. 3</th></tr></thead>
+      <tbody><tr><td style="color:var(--green)">2</td><td style="color:var(--green)">1</td><td style="color:var(--green)">18</td></tr></tbody>
+    </table>
+    <div class="input-group">
+      <input type="text" id="i1" placeholder="Inserisci (3 lettere)…" maxlength="10">
+      <button class="btn" onclick="check1()">⊳ VERIFICA</button>
+    </div>
+    <div class="error-msg" id="e1">⚠ RISPOSTA NON CORRETTA — RIPROVA, AGENTE.</div>
+    <div class="success-box" id="ok1">
+      <h3>▶ TRASMISSIONE CONFERMATA</h3>
+      <p>Il locale è un <strong>BAR</strong>. Coordinate acquisite. Procedi al livello successivo.</p>
+      <button class="success-btn" onclick="go('s2')">⊳ LIVELLO 2</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CASO 2 ══ -->
+<section class="section" id="s2">
+  <div class="prog-wrap"><div class="prog-bar"><div class="prog-fill" style="width:40%"></div></div><div class="prog-label">LIVELLO 2 / 5</div></div>
+  <div class="panel panel-amber">
+    <div class="classif"><span class="classif-badge amber">📁 FILE #2 — RISERVATO</span><span class="case-id">CASO-002 · ITA-26</span></div>
+    <div class="section-title">Il Cifrario delle Frequenze</div>
+    <div class="section-sub">Archivio intercettato — Analisi pattern</div>
+    <p class="bt">Negli archivi è stata trovata questa tabella di frequenze trasmesse ogni domenica. <strong>Solo i numeri che compaiono esattamente 3 volte</strong> in tutta la griglia formano il codice. Sommali.</p>
+    <table class="cipher-table">
+      <thead><tr><th>SETTIMANA</th><th>15:00</th><th>16:00</th><th>17:00</th><th>18:00</th></tr></thead>
+      <tbody>
+        <tr><td>01</td><td>7</td><td>3</td><td>9</td><td>5</td></tr>
+        <tr><td>02</td><td>3</td><td>8</td><td>4</td><td>7</td></tr>
+        <tr><td>03</td><td>5</td><td>9</td><td>3</td><td>2</td></tr>
+        <tr><td>04</td><td>9</td><td>5</td><td>7</td><td>1</td></tr>
+        <tr><td>05</td><td>2</td><td>7</td><td>8</td><td>3</td></tr>
+      </tbody>
+    </table>
+    <div class="input-group">
+      <input type="text" id="i2" placeholder="Somma…" maxlength="6">
+      <button class="btn btn-amber" onclick="check2()">⊳ VERIFICA</button>
+    </div>
+    <div class="error-msg" id="e2">⚠ CODICE NON VALIDO — RICONTROLLA.</div>
+    <div class="success-box" id="ok2">
+      <h3>▶ CODICE VALIDATO</h3>
+      <p>I numeri 3, 7, 9 compaiono esattamente 3 volte ciascuno. Somma: <strong>19</strong>. Sistema autenticato.</p>
+      <button class="success-btn" onclick="go('s3')">⊳ LIVELLO 3</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CASO 3 ══ -->
+<section class="section" id="s3">
+  <div class="prog-wrap"><div class="prog-bar"><div class="prog-fill" style="width:60%"></div></div><div class="prog-label">LIVELLO 3 / 5</div></div>
+  <div class="panel panel-blue">
+    <div class="classif"><span class="classif-badge blue">📁 FILE #3 — SEGRETO</span><span class="case-id">CASO-003 · ITA-26</span></div>
+    <div class="section-title">La Rete di Associazioni</div>
+    <div class="section-sub">Analisi comportamentale — Sorveglianza attiva</div>
+    <p class="bt">Un soggetto noto si reca nello stesso posto ogni domenica. Seleziona <strong>tutti</strong> gli elementi della stessa categoria di: <em>SPRITZ</em></p>
+    <div class="check-grid">
+      <div class="check-item" data-value="arancia" onclick="toggleCheck(this)">🍊 Arancia</div>
+      <div class="check-item" data-value="bollicine" onclick="toggleCheck(this)">🫧 Bollicine</div>
+      <div class="check-item" data-value="campo" onclick="toggleCheck(this)">🌾 Campo</div>
+      <div class="check-item" data-value="oliva" onclick="toggleCheck(this)">🫒 Oliva</div>
+      <div class="check-item" data-value="cavallo" onclick="toggleCheck(this)">🐎 Cavallo</div>
+      <div class="check-item" data-value="caffe" onclick="toggleCheck(this)">☕ Caffè</div>
+    </div>
+    <div class="input-group">
+      <button class="btn btn-blue" style="width:100%;border-color:var(--blue);color:var(--blue)" onclick="check3()">⊳ VERIFICA SELEZIONE</button>
+    </div>
+    <div class="error-msg" id="e3">⚠ SELEZIONE ERRATA — RIANALIZZA GLI ELEMENTI.</div>
+    <div class="success-box" id="ok3">
+      <h3>▶ PROFILO COMPLETATO</h3>
+      <p>Arancia, bollicine, oliva. Il rituale settimanale al bar è confermato. Le tracce convergono su un oggetto legato a quel posto. Procedi.</p>
+      <button class="success-btn" onclick="go('s4')">⊳ LIVELLO 4</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CASO 4 ══ -->
+<section class="section" id="s4">
+  <div class="prog-wrap"><div class="prog-bar"><div class="prog-fill" style="width:80%"></div></div><div class="prog-label">LIVELLO 4 / 5</div></div>
+  <div class="panel panel-red">
+    <div class="classif"><span class="classif-badge">📡 FILE #4 — CRITICO</span><span class="case-id">CASO-004 · ITA-26</span></div>
+    <div class="section-title">Segnali dall'Entroterra</div>
+    <div class="section-sub">Intercettazione in chiaro — Origine ignota</div>
+    <p class="bt">Un secondo obiettivo è stato identificato. Ogni simbolo corrisponde a una lettera precisa secondo la tavola. Usa la tavola per decifrare la <strong>sequenza intercettata (6 segnali)</strong>.</p>
+    <table class="cipher-table">
+      <thead><tr><th>SIMBOLO</th><th>LETTERA</th><th>SIMBOLO</th><th>LETTERA</th></tr></thead>
+      <tbody>
+        <tr><td>🌵</td><td>A</td><td>🎺</td><td>B</td></tr>
+        <tr><td>🤠</td><td>P</td><td>🦅</td><td>D</td></tr>
+        <tr><td>🐎</td><td>I</td><td>🌻</td><td>E</td></tr>
+        <tr><td>🎸</td><td>C</td><td>🪶</td><td>F</td></tr>
+        <tr><td>🌾</td><td>N</td><td>🌮</td><td>G</td></tr>
+        <tr><td>🎶</td><td>C</td><td>🦎</td><td>H</td></tr>
+        <tr><td>👢</td><td>I</td><td>🌄</td><td>L</td></tr>
+        <tr><td>🧺</td><td>O</td><td>🏜️</td><td>M</td></tr>
+        <tr><td>🪕</td><td>R</td><td>🐍</td><td>S</td></tr>
+        <tr><td>🌂</td><td>T</td><td>🎠</td><td>U</td></tr>
+      </tbody>
+    </table>
+    <p class="bt" style="margin-top:10px"><strong>Sequenza intercettata:</strong></p>
+    <div class="seq-row">
+      <div class="seq-cell">🤠</div>
+      <div class="seq-cell">🐎</div>
+      <div class="seq-cell">🎸</div>
+      <div class="seq-cell">🌾</div>
+      <div class="seq-cell">👢</div>
+      <div class="seq-cell">🎶</div>
+    </div>
+    <div class="input-group">
+      <input type="text" id="i4" placeholder="Parola (6 lettere)…" maxlength="10">
+      <button class="btn btn-red" onclick="check4()">⊳ VERIFICA</button>
+    </div>
+    <div class="error-msg" id="e4">⚠ SEQUENZA NON CORRISPONDE — RILEGGI I SIMBOLI.</div>
+    <div class="success-box" id="ok4">
+      <h3>▶ SEGNALE DECODIFICATO</h3>
+      <p>La parola è <strong>PICNIC</strong>. Secondo obiettivo localizzato. L'ultimo livello rivelerà il tema operativo completo.</p>
+      <button class="success-btn" onclick="go('s5')">⊳ LIVELLO 5 — FINALE</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CASO 5 ══ -->
+<section class="section" id="s5">
+  <div class="prog-wrap"><div class="prog-bar"><div class="prog-fill" style="width:95%"></div></div><div class="prog-label">LIVELLO 5 / 5</div></div>
+  <div class="panel panel-amber">
+    <div class="classif"><span class="classif-badge amber">📁 FILE #5 — OPERAZIONE FINALE</span><span class="case-id">CASO-005 · ITA-26</span></div>
+    <div class="section-title">Operazione Territorio Aperto</div>
+    <div class="section-sub">Identificazione tema operativo</div>
+    <p class="bt">Sul campo sono stati trovati questi oggetti. Identificane il tema comune:</p>
+    <div class="emoji-scatter">
+      <span>🤠</span><span>👢</span><span>🐎</span><span>🎸</span><span>🌾</span><span>🧺</span><span>🟥</span><span>⬜</span>
+    </div>
+    <p class="bt">Prato aperto, sole, camperos, musica con le casse, un cestino pieno di cibo, cappello a tema. <strong>Qual è il tema? (una parola, in inglese)</strong></p>
+    <div class="input-group">
+      <input type="text" id="i5" placeholder="Tema…" maxlength="20">
+      <button class="btn btn-amber" onclick="check5()">⊳ VERIFICA</button>
+    </div>
+    <div class="error-msg" id="e5">⚠ TEMA NON RICONOSCIUTO.</div>
+
+    <div class="success-box" id="ok5">
+      <h3>▶ TEMA CONFERMATO: COUNTRY 🤠</h3>
+      <p>Eccellente, Agente. Tutti i livelli completati. Prima di accedere alla rivelazione finale, devi trasmettere un rapporto ufficiale al Quartier Generale.</p>
+
+      <hr class="sep" style="margin:20px 0">
+
+      <!-- EMAIL -->
+      <div class="email-panel">
+        <div class="email-header">📧 TRASMISSIONE SICURA — QUARTIER GENERALE</div>
+        <p class="bt" style="font-size:0.78rem;margin-bottom:12px">Il sistema ha preparato il rapporto. <strong>Premi il pulsante</strong>: si aprirà l'app Mail con tutto precompilato. Invia la mail, poi torna qui e conferma.</p>
+        <div class="email-field">
+          <span class="ef-key">A:</span>
+          <span class="ef-val" id="mailTo">quartieregenerale.ita26@gmail.com</span>
+        </div>
+        <div class="email-field">
+          <span class="ef-key">Oggetto:</span>
+          <span class="ef-val">Rapporto Operativo — Agente LAURA — ITA-26</span>
+        </div>
+        <div class="email-body-preview">
+          "Missione completata. Ho identificato il bar come primo obiettivo e un picnic a tema country come secondo. Tutti i 5 livelli completati con successo. In attesa di istruzioni finali. — Agente Laura / Protocollo ITA-26"
+        </div>
+        <div class="email-note">⚠ Dopo aver inviato, torna in questa schermata e premi "HO INVIATO" per sbloccare l'accesso finale.</div>
+      </div>
+
+      <div style="text-align:center;margin:14px 0">
+        <button class="btn btn-amber" onclick="openMail()" style="width:100%;padding:14px;font-size:0.82rem">📧 ⊳ APRI MAIL E INVIA RAPPORTO</button>
+      </div>
+
+      <!-- waiting -->
+      <div class="waiting-overlay" id="waitingState">
+        <div class="radar"><div class="radar-dot"></div></div>
+        <div class="waiting-text">IN ATTESA DI TRASMISSIONE…</div>
+        <div class="waiting-sub">Monitoraggio canale sicuro attivo</div>
+        <div style="margin-top:22px">
+          <button class="btn" onclick="confirmMail()">✓ HO INVIATO LA MAIL — CONFERMA</button>
+        </div>
+      </div>
+
+      <!-- confirmed -->
+      <div class="confirmed-box" id="confirmedState">
+        <div class="confirmed-icon">📡</div>
+        <div class="confirmed-title">▶ RAPPORTO RICEVUTO — ACCESSO SBLOCCATO</div>
+        <div class="confirmed-msg">
+          Il Quartier Generale ha ricevuto la tua trasmissione.<br>
+          Protocollo ITA-26 — fase finale autorizzata.<br>
+          <span style="color:var(--green)">Benvenuta alla rivelazione, Agente Laura.</span>
+        </div>
+        <button class="success-btn" onclick="go('sfinal')">⊳ ACCEDI AI TUOI REGALI</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FINALE ══ -->
+<section class="section" id="sfinal">
+  <div class="prog-wrap"><div class="prog-bar"><div class="prog-fill" style="width:100%"></div></div><div class="prog-label">✔ MISSIONE COMPLETATA</div></div>
+  <div class="panel panel-blue">
+    <div class="final-hero">
+      <div style="font-size:0.6rem;letter-spacing:5px;color:var(--text-dim);margin-bottom:12px">⬛ FBI · ITA-26 · RIVELAZIONE FINALE</div>
+      <h1>Hai trovato<br>i tuoi <em>regali</em></h1>
+    </div>
+
+    <!-- QR BAR -->
+    <div class="panel" style="border-top-color:var(--blue);margin-bottom:14px">
+      <p class="bt" style="text-align:center;font-size:0.76rem;color:var(--text-dim);margin-bottom:12px">📍 Le coordinate del primo obiettivo sono state decriptate. Scansiona per localizzare il bar.</p>
+      <div class="qr-block">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https%3A%2F%2Fmaps.app.goo.gl%2FvShciE826NefvAY97%3Fg_st%3Dic&color=000000&bgcolor=ffffff" alt="QR Bar">
+        <div class="qr-label">📍 Coordinate operative — Bar Trattoria Italia</div>
+      </div>
+    </div>
+
+    <hr class="sep">
+
+    <!-- REGALO 1 scratch -->
+    <div class="scratch-section">
+      <div style="font-family:'Oswald',sans-serif;font-size:0.72rem;letter-spacing:3px;color:var(--green);margin-bottom:12px;text-shadow:0 0 8px var(--green)">🎁 REGALO #1 — DOSSIER CIFRATO</div>
+      <div class="scratch-hint">
+        <strong>Indizio musicale:</strong> Prima di grattare, ascolta questo brano. Pensa alle strade che percorri ogni domenica… dove ti portano sempre? 🎵
+      </div>
+      <div class="song-clue">
+        <div class="song-icon">🎵</div>
+        <div>
+          <div class="song-title">"Take Me Home, Country Roads" — John Denver</div>
+          <div class="song-artist">♪ &nbsp; Country Roads · 1971</div>
+          <div class="song-hint-text">💡 Ogni domenica… sempre la stessa strada… sempre lo stesso posto…</div>
+        </div>
+      </div>
+      <div class="scratch-wrapper" id="scratchWrapper">
+        <div class="scratch-content" id="scratchContent">
+          <div class="rw-icon">🃏</div>
+          <div class="rw-title">FIDELITY CARD</div>
+          <div class="rw-sub">Bar Trattoria Italia<br>La tua card per ogni domenica<br>Raccogli punti. Vivi il rituale.</div>
+        </div>
+        <canvas id="scratchCanvas"></canvas>
+      </div>
+      <div class="scratch-label">✦ Gratta con il dito per scoprire ✦</div>
+      <div class="scratch-revealed" id="scratchRevealed">
+        <span class="rw-icon">🃏</span>
+        <div class="rw-title">FIDELITY CARD — BAR TRATTORIA ITALIA</div>
+        <p>La tua card ufficiale per ogni domenica di aperitivo.<br>Raccogli punti. Vivi il rituale.<br><span style="color:var(--green)">Ogni domenica conta — e questa card è la prova.</span></p>
+      </div>
+    </div>
+
+    <hr class="sep">
+
+    <!-- REGALO 2 -->
+    <div class="gift-card">
+      <span class="gift-icon">🤠🌾🧺</span>
+      <div class="gift-title">UN PICNIC A TEMA COUNTRY</div>
+      <p class="gift-desc">Prato aperto, plaid, camperos, musica con le casse, cappello a tema e un cestino pieno di sorprese. Da organizzare insieme — quando e dove lo decideremo noi.</p>
+    </div>
+
+    <hr class="sep">
+
+    <div class="finale-note">
+      "Perché i momenti più belli non si comprano,<br>
+      si vivono insieme — e noi vogliamo viverli con te."
+    </div>
+    <div style="text-align:center">
+      <div class="heart-row">❤️ 🧡 💛</div>
+      <div class="birthday-stamp">Buon Compleanno, Laura</div>
+      <div class="sigs" style="margin-top:22px">
+        <div class="sig"><div class="sig-name">Alexia White</div>Direttrice Operativa</div>
+        <div class="sig"><div class="sig-name">Katerine Blue</div>Analista Senior</div>
+        <div class="sig"><div class="sig-name">Natasha Black</div>Coordinatrice di Campo</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<script>
+function go(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  const el=document.getElementById(id);
+  if(el){el.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+}
+function show(id){const el=document.getElementById(id);if(el)el.classList.add('show');}
+function hide(id){const el=document.getElementById(id);if(el)el.classList.remove('show');}
+
+function check1(){
+  const v=document.getElementById('i1').value.trim().toUpperCase();
+  if(v==='BAR'){show('ok1');hide('e1');}else{show('e1');}
+}
+function check2(){
+  const v=document.getElementById('i2').value.trim();
+  if(v==='19'){show('ok2');hide('e2');}else{show('e2');}
+}
+function toggleCheck(el){el.classList.toggle('selected');}
+function check3(){
+  const sel=[...document.querySelectorAll('.check-item.selected')].map(e=>e.dataset.value);
+  const ok=['arancia','bollicine','oliva'];
+  if(ok.every(c=>sel.includes(c))&&sel.every(s=>ok.includes(s))){show('ok3');hide('e3');}
+  else{show('e3');}
+}
+function check4(){
+  const v=document.getElementById('i4').value.trim().toUpperCase();
+  if(v==='PICNIC'){show('ok4');hide('e4');}else{show('e4');}
+}
+function check5(){
+  const v=document.getElementById('i5').value.trim().toUpperCase();
+  if(v==='COUNTRY'){show('ok5');hide('e5');}else{show('e5');}
+}
+
+// ── EMAIL ──
+function openMail(){
+  const to='quartieregenerale.ita26@gmail.com';
+  const sub=encodeURIComponent('Rapporto Operativo — Agente LAURA — ITA-26');
+  const body=encodeURIComponent('Missione completata.\n\nHo identificato il bar come primo obiettivo e un picnic a tema country come secondo.\nTutti i 5 livelli completati con successo.\n\nIn attesa di istruzioni finali.\n\n— Agente Laura\nProtocollo ITA-26');
+  window.location.href=`mailto:${to}?subject=${sub}&body=${body}`;
+  setTimeout(()=>show('waitingState'),1500);
+}
+function confirmMail(){
+  hide('waitingState');
+  show('confirmedState');
+}
+
+// ── SCRATCH ──
+(function(){
+  const wrapper=document.getElementById('scratchWrapper');
+  const canvas=document.getElementById('scratchCanvas');
+  const revealed=document.getElementById('scratchRevealed');
+  let ctx,isDrawing=false,done=false;
+
+  function setup(){
+    const w=wrapper.offsetWidth,h=190;
+    wrapper.style.height=h+'px';
+    document.getElementById('scratchContent').style.height=h+'px';
+    canvas.width=w;canvas.height=h;
+    const c=canvas.getContext('2d');
+    const g=c.createLinearGradient(0,0,w,h);
+    g.addColorStop(0,'#08160c');g.addColorStop(0.5,'#0b2214');g.addColorStop(1,'#08160c');
+    c.fillStyle=g;c.fillRect(0,0,w,h);
+    c.strokeStyle='rgba(0,255,136,0.07)';c.lineWidth=1;
+    for(let x=0;x<w;x+=22){c.beginPath();c.moveTo(x,0);c.lineTo(x,h);c.stroke();}
+    for(let y=0;y<h;y+=22){c.beginPath();c.moveTo(0,y);c.lineTo(w,y);c.stroke();}
+    c.fillStyle='rgba(0,255,136,0.55)';
+    c.font='bold 14px Oswald,sans-serif';c.textAlign='center';
+    c.fillText('◈  GRATTA PER RIVELARE  ◈',w/2,h/2-8);
+    c.font='10px Share Tech Mono,monospace';c.fillStyle='rgba(0,255,136,0.28)';
+    c.fillText('DOSSIER CIFRATO — ACCESSO BIOMETRICO RICHIESTO',w/2,h/2+14);
+    c.globalCompositeOperation='destination-out';
+    return c;
+  }
+  ctx=setup();
+
+  function pos(e){
+    const r=canvas.getBoundingClientRect();
+    const sx=canvas.width/r.width,sy=canvas.height/r.height;
+    if(e.touches)return{x:(e.touches[0].clientX-r.left)*sx,y:(e.touches[0].clientY-r.top)*sy};
+    return{x:(e.clientX-r.left)*sx,y:(e.clientY-r.top)*sy};
+  }
+  function scratch(e){
+    if(!isDrawing)return;
+    const{x,y}=pos(e);
+    ctx.beginPath();ctx.arc(x,y,32,0,Math.PI*2);ctx.fill();
+    check();
+  }
+  function check(){
+    if(done)return;
+    const d=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+    let c=0;for(let i=3;i<d.length;i+=4)if(d[i]===0)c++;
+    if(c/(canvas.width*canvas.height)>0.45){
+      done=true;
+      canvas.style.transition='opacity 0.7s ease';canvas.style.opacity='0';
+      setTimeout(()=>{wrapper.style.display='none';revealed.classList.add('show');},800);
+    }
+  }
+  canvas.addEventListener('mousedown',e=>{isDrawing=true;scratch(e);});
+  canvas.addEventListener('mousemove',scratch);
+  canvas.addEventListener('mouseup',()=>isDrawing=false);
+  canvas.addEventListener('mouseleave',()=>isDrawing=false);
+  canvas.addEventListener('touchstart',e=>{e.preventDefault();isDrawing=true;scratch(e);},{passive:false});
+  canvas.addEventListener('touchmove',e=>{e.preventDefault();scratch(e);},{passive:false});
+  canvas.addEventListener('touchend',()=>isDrawing=false);
+})();
+</script>
+</body>
+</html>
